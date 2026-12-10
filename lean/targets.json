@@ -24,6 +24,30 @@
           "value": "这个有理生成函数确定每个高度的数组个数，并解释原条目中的经验二阶递推。"
         }
       },
+      "review": {
+        "boundary_cases": "The top-left requirement makes the height-zero count vanish. At height one there is a horizontal edge, no vertical edge, and the row (0,1) is legal.",
+        "correspondence": {
+          "conclusion": "The target asserts that the count series multiplied by both denominator factors equals X times one minus eight X.",
+          "correspondence": "The finite-domain filter implements all array conditions. The zero coefficient and unit factors identify the Lean equality with the rational series shown in the manuscript.",
+          "definitions": "The count is the filtered cardinality of Fin n × Fin 2 → Fin 6. The predicates impose the corner value, both kinds of square-grid bond, and the strict row-major predecessor rules.",
+          "hypotheses": "Each counted array satisfies the corner and both exclusions and meets the two triggered predecessor rules. The series is interpreted over the integers.",
+          "reviewer": "site-review-ZP2xdXUIue9bp-E76laDicua5kJHC_wYlx0uyag3OtM",
+          "scope": "The conjecture concerns two columns at every positive height. The empirical recurrence with its initial counts and Barker’s closed form are equivalent formulations for A233123.",
+          "source_statement": "The dated G.f. line of A233123 FORMULA states Barker’s ordinary generating function for the arrays counted in NAME, starting at the height in OFFSET."
+        },
+        "dependencies": "The definitions use Mathlib’s finite function space, finite set cardinality and integer formal power series. The conversion uses invertibility of the two displayed factors.",
+        "domains": "The source uses positive integer heights, and Lean uses natural degree indices. Rows, columns, and labels are finite types, and coefficients lie in the integers.",
+        "evidence": {
+          "audit_sha256": "d6528b6b0111aa679172ab5b3dfe921ee9e718955999121ad1159f941a1eb903",
+          "owner_pull_request": 1,
+          "proposal_sha256": "411a78b9b26f0ad5d3bb53248069e6d3ff66d1e89b8f035daef6bc37473f7452"
+        },
+        "nonvacuity": "The source begins with the positive counts one and eight. The legal row (0,1) witnesses a positive count at height one.",
+        "preparer": "site-publication-17b9f5f08a7806a67d92309f2392819bf7202b4c",
+        "reviewer": "site-review-ZP2xdXUIue9bp-E76laDicua5kJHC_wYlx0uyag3OtM",
+        "source_sha256": "6dcc975956a99da7f8475c41884e84df1ecc237330f77d5d369444b9836749b1",
+        "target_digest": "97e10f1e77b919e630318a81c4b044dc41764921aa56778038d607d67d528179"
+      },
       "source": {
         "authors": [
           "Colin Barker"
@@ -34,7 +58,7 @@
         "revision": "17b9f5f08a7806a67d92309f2392819bf7202b4c",
         "sha256": "6dcc975956a99da7f8475c41884e84df1ecc237330f77d5d369444b9836749b1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "97e10f1e77b919e630318a81c4b044dc41764921aa56778038d607d67d528179"
     }
   }
