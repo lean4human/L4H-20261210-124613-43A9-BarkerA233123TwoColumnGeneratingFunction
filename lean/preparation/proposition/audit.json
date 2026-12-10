@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At height one the domain has one row. The zero-height index is covered by the top-left requirement.",
+      "clause": "array-domain-and-count",
+      "conclusion": "The cardinality is the intended a(n), and its integer image is the coefficient at degree n.",
+      "definitions": "The finite types represent n rows, exactly two columns, and the labels zero through five.",
+      "dependencies": "Finset.univ enumerates the finite function space and filter retains exactly the legal maps before card is taken.",
+      "hypotheses": "An array contributes exactly when it meets the legal-array predicate in the filtered finite domain.",
+      "nonvacuity": "The one-row array (0,1) satisfies every restriction and gives a nonzero initial count.",
+      "quantifiers": "For every positive integer height n, the count ranges over all maps from Fin n × Fin 2 to Fin 6.",
+      "scope_and_credit": "R. H. Hardin defines the width-two arrays in A233123 NAME. OFFSET gives the positive starting index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height zero the existential row requirement fails, so the empty array contributes no count.",
+      "clause": "top-left-entry",
+      "conclusion": "Each legal array takes value zero at that unique upper-left position.",
+      "definitions": "The cell (i,0) with i.val equal to zero is the upper-left corner under the zero-based convention.",
+      "dependencies": "The existential clause uses the natural value of the finite row index and the fixed column index zero.",
+      "hypotheses": "For every positive height, Fin n has exactly one row of natural value zero, and Fin 2 has column zero.",
+      "nonvacuity": "The row (0,1) supplies a witness at height one and its upper-left cell is zero.",
+      "quantifiers": "Every counted array must have a row of index zero and a zero entry in its column zero.",
+      "scope_and_credit": "The fixed corner is part of Hardin’s sequence definition in A233123 NAME.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last row has no vertical successor, and at height one the vertical condition is vacuous.",
+      "clause": "horizontal-and-vertical-bonds",
+      "conclusion": "The predicate enforces both exclusions on precisely the horizontal and vertical edges listed in NAME.",
+      "definitions": "The bond uses distinct labels and ordinary natural-number sum unequal to five, excluding a complementary neighbour.",
+      "dependencies": "The natural value fields give ordinary addition and the bound provides a finite index for the next row.",
+      "hypotheses": "The successor row is present when i.val + 1 < n, and a two-column row always has its one horizontal edge.",
+      "nonvacuity": "The labels zero and one of the first legal row differ and have sum one, so its horizontal bond is legal.",
+      "quantifiers": "The condition applies to each horizontal edge in every row and each consecutive row pair in each column.",
+      "scope_and_credit": "The two adjacency exclusions and their geometric scope come from Hardin’s A233123 NAME.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell has no predecessor. A missing colour imposes no obligation as an antecedent.",
+      "clause": "strict-row-major-predecessors",
+      "conclusion": "Applying the implications to all cells is equivalent to the indicated order on the first occurrences of present dependent colours.",
+      "definitions": "A witness lies in a strictly earlier row or in an earlier column of the same row and carries the required label.",
+      "dependencies": "The row comparison and then the column comparison implement strict lexicographic order on the cells.",
+      "hypotheses": "The legal-array predicate starts with both flags false, requiring actual earlier cells when either implication is triggered.",
+      "nonvacuity": "The legal row (0,1) satisfies both implications and omits colours 2, 3, 4 and 5.",
+      "quantifiers": "Every occurrence of 2, 3 or 4 requires an earlier 1. Every occurrence of 3 also requires an earlier 2.",
+      "scope_and_credit": "Both predecessor rules are from Hardin’s NAME. The archived dossier confirms the convention permitting absent colours.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height zero the empty function is excluded by the corner requirement and the rational series also has constant term zero.",
+      "clause": "zero-coefficient",
+      "conclusion": "The count at height zero equals zero, giving the constant coefficient of the formal series.",
+      "definitions": "The same filtered cardinality defines the degree-zero coefficient used by PowerSeries.mk.",
+      "dependencies": "The corner existential and the filtered count together determine the value at index zero.",
+      "hypotheses": "Legal arrays require a top-left cell, which cannot exist in a shape with no row.",
+      "nonvacuity": "The row (0,1) is legal at height one, so the zero coefficient does not force the positive terms to vanish.",
+      "quantifiers": "The extension to natural indices adds one coefficient at degree zero to the positive-height series.",
+      "scope_and_credit": "The positive offset is Hardin’s convention and the numerator is Barker’s. The frozen manuscript makes the zero extension explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero each inverse factor has coefficient one, and the count and rational series both have constant term zero.",
+      "clause": "formal-series-and-denominator",
+      "conclusion": "Multiplying by both unit factors and by their inverses gives the equivalence between the Lean and rational forms.",
+      "definitions": "PowerSeries.mk casts the natural count to an integer in each degree and X is the formal series indeterminate.",
+      "dependencies": "The unit criterion for formal power series over the integers supplies both inverses used in the equivalence.",
+      "hypotheses": "Each denominator factor has constant coefficient one, a unit of the integer coefficient ring.",
+      "nonvacuity": "The rational expression starts with coefficient one in degree one and its denominator is invertible at degree zero.",
+      "quantifiers": "The equality ranges over all coefficients of integer formal power series indexed by the natural numbers.",
+      "scope_and_credit": "The factors come from Barker’s FORMULA entry. The formal integer coefficient ring is explicit in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is zero. Degrees one and two match the first listed values one and eight.",
+      "clause": "barker-generating-function",
+      "conclusion": "The target asserts Barker’s positive identity with both denominator factors multiplied by the count series on the left.",
+      "definitions": "The numerator is X times one minus eight X. The two factors in the denominator are one minus four X and one minus twelve X.",
+      "dependencies": "This clause uses the literal filtered count, its height-zero value, and the formal power series unit convention.",
+      "hypotheses": "The coefficients use the exact count from Hardin’s NAME and both formal denominator factors are units.",
+      "nonvacuity": "The series already has a nonzero coefficient at degree one and the identity specifies all of its coefficients.",
+      "quantifiers": "The generating-function identity covers the entire ordinary series, hence every positive height simultaneously.",
+      "scope_and_credit": "Colin Barker proposed the generating function on 19 March 2018. The fixed TrureTuring result gives a later formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "411a78b9b26f0ad5d3bb53248069e6d3ff66d1e89b8f035daef6bc37473f7452",
+  "repository": "lean4human/L4H-20261210-124613-43A9-BarkerA233123TwoColumnGeneratingFunction",
+  "reviewer_operation": "site-review-ZP2xdXUIue9bp-E76laDicua5kJHC_wYlx0uyag3OtM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete NAME and OFFSET specify the width-two count, six labels, the top-left value, horizontal and vertical exclusions, strict predecessor order and the first height. The dated G.f. line fixes all coefficients. The frozen obligations cover every restriction, the zero-height convention, and the two unit factors. The empirical recurrence with its initial terms and the displayed closed form are equivalent formulations of the same sequence. Separate width-three through width-seven assertions have their own source coordinates and identifiers.",
+  "source_digest": "6dcc975956a99da7f8475c41884e84df1ecc237330f77d5d369444b9836749b1",
+  "target_id": "proposition"
+}

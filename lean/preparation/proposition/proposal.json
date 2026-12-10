@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $a(n)$ count the $n\\times 2$ arrays with entries in $\\{0,1,2,3,4,5\\}$ satisfying the following conditions.",
+      "id": "array-domain-and-count",
+      "lean_fragment": "noncomputable def hardinA233123Count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun a : Fin n × Fin 2 → Fin 6 => hardinA233123Legal a)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $a(n)$ count the $n\\times 2$ arrays with entries in $\\{0,1,2,3,4,5\\}$ satisfying the following conditions.\n\n- The top-left entry is $0$.",
+      "id": "top-left-entry",
+      "lean_fragment": "private def hardinA233123Legal {n : ℕ} (a : Fin n × Fin 2 → Fin 6) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ a (i, 0) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Entries in horizontally or vertically adjacent cells are distinct and do not sum to $5$.",
+      "id": "horizontal-and-vertical-bonds",
+      "lean_fragment": "private def hardinA233123Bond (x y : Fin 6) : Prop :=\n  x ≠ y ∧ x.val + y.val ≠ 5\n\nprivate def hardinA233123Legal {n : ℕ} (a : Fin n × Fin 2 → Fin 6) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ a (i, 0) = 0) ∧\n    (∀ i : Fin n, hardinA233123Bond (a (i, 0)) (a (i, 1))) ∧\n    (∀ (i : Fin n) (h : i.val + 1 < n) (j : Fin 2),\n      hardinA233123Bond (a (i, j)) (a (⟨i.val + 1, h⟩, j))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Reading the cells row by row from left to right and from top to bottom, each occurrence of $2$, $3$, or $4$ has an earlier $1$, and each occurrence of $3$ has an earlier $2$. A colour may be absent.",
+      "id": "strict-row-major-predecessors",
+      "lean_fragment": "private def hardinA233123Earlier {n : ℕ} (a : Fin n → Fin 2 → Fin 6)\n    (i : Fin n) (j : Fin 2) (d : Fin 6) : Prop :=\n  ∃ (r : Fin n) (k : Fin 2), (r < i ∨ r = i ∧ k < j) ∧ a r k = d\n\n/-- The flags indicate whether 1 and 2 have already occurred before this array. -/\nprivate def hardinA233123Normal {n : ℕ} (seen : Bool × Bool)\n    (a : Fin n → Fin 2 → Fin 6) : Prop :=\n  ∀ i j, ((a i j = 2 ∨ a i j = 3 ∨ a i j = 4) →\n        seen.1 = true ∨ hardinA233123Earlier a i j 1) ∧\n    (a i j = 3 → seen.2 = true ∨ hardinA233123Earlier a i j 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $a(0)=0$ and interpret the identity in $\\mathbb{Z}[[x]]$. Both denominator factors have constant term $1$, so they are units in that ring.",
+      "id": "zero-coefficient",
+      "lean_fragment": "/-- The count is zero at height zero because a top left cell is required. -/\nnoncomputable def hardinA233123Count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun a : Fin n × Fin 2 → Fin 6 => hardinA233123Legal a)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $a(0)=0$ and interpret the identity in $\\mathbb{Z}[[x]]$. Both denominator factors have constant term $1$, so they are units in that ring.",
+      "id": "formal-series-and-denominator",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (1 - 4 * X) * (1 - 12 * X) *\n      (PowerSeries.mk fun n => (hardinA233123Count n : ℤ)) =\n    X * (1 - 8 * X)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Barker’s conjecture for the ordinary generating function:\n$$\n\\sum_{n\\ge 1} a(n)x^n=\\frac{x(1-8x)}{(1-4x)(1-12x)}.\n$$",
+      "id": "barker-generating-function",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (1 - 4 * X) * (1 - 12 * X) *\n      (PowerSeries.mk fun n => (hardinA233123Count n : ℤ)) =\n    X * (1 - 8 * X)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-17b9f5f08a7806a67d92309f2392819bf7202b4c",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies every coefficient through one formal series identity and accounts for the empirical second-order recurrence with the listed initial values.",
+      "credit": "R. H. Hardin defined and tabulated A233123 in 2013. Colin Barker contributed the generating-function conjecture on 19 March 2018. The pinned TrureTuring declaration supplies a later formal proof.",
+      "motivation": "The number of normalized two-column colourings depends on local adjacency exclusions and on which colours have already occurred. A rational ordinary generating function describes those counts across heights.",
+      "statement": "For each integer $n\\ge 1$, let $a(n)$ count the $n\\times 2$ arrays with entries in $\\{0,1,2,3,4,5\\}$ satisfying the following conditions.\n\n- The top-left entry is $0$.\n- Entries in horizontally or vertically adjacent cells are distinct and do not sum to $5$.\n- Reading the cells row by row from left to right and from top to bottom, each occurrence of $2$, $3$, or $4$ has an earlier $1$, and each occurrence of $3$ has an earlier $2$. A colour may be absent.\n\nProve Barker’s conjecture for the ordinary generating function:\n$$\n\\sum_{n\\ge 1} a(n)x^n=\\frac{x(1-8x)}{(1-4x)(1-12x)}.\n$$",
+      "title": "Barker’s generating-function conjecture for two-column arrays (OEIS A233123)"
+    },
+    "zh": {
+      "contribution": "一个形式幂级数等式确定全部正高度的数组个数，并以条目给出的初值推出经验二阶递推。",
+      "credit": "R. H. Hardin 于 2013 年定义并列出 A233123 的数值。Colin Barker 于 2018 年 3 月 19 日提出生成函数猜想。固定版本的 TrureTuring 声明给出后续形式化证明。",
+      "motivation": "两列数组的计数同时受到相邻颜色的禁配规则与颜色首次出现的顺序约束。有理普通生成函数描述计数随高度变化的规律。",
+      "statement": "对每个整数 $n\\ge 1$，令 $a(n)$ 为满足以下条件的 $n\\times 2$ 数组的个数，数组各项取自 $\\{0,1,2,3,4,5\\}$。\n\n- 左上角为 $0$。\n- 水平或竖直相邻的两项互不相同，且两项之和不等于 $5$。\n- 从上到下逐行读取，每行从左到右。每次读到 $2$、$3$ 或 $4$ 时，此前必须出现过 $1$。每次读到 $3$ 时，此前还必须出现过 $2$。允许某些颜色从未出现。\n\n证明 Barker 的普通生成函数猜想：\n$$\n\\sum_{n\\ge 1} a(n)x^n=\\frac{x(1-8x)}{(1-4x)(1-12x)}.\n$$",
+      "title": "Barker 关于两列数组计数的生成函数猜想（OEIS A233123）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-124613-43A9-BarkerA233123TwoColumnGeneratingFunction",
+  "review_scope": {
+    "boundary_cases": "The top-left requirement makes the height-zero count vanish. At height one there is a horizontal edge, no vertical edge, and the row (0,1) is legal.",
+    "correspondence": {
+      "conclusion": "The target asserts that the count series multiplied by both denominator factors equals X times one minus eight X.",
+      "correspondence": "The finite-domain filter implements all array conditions. The zero coefficient and unit factors identify the Lean equality with the rational series shown in the manuscript.",
+      "definitions": "The count is the filtered cardinality of Fin n × Fin 2 → Fin 6. The predicates impose the corner value, both kinds of square-grid bond, and the strict row-major predecessor rules.",
+      "hypotheses": "Each counted array satisfies the corner and both exclusions and meets the two triggered predecessor rules. The series is interpreted over the integers.",
+      "reviewer": "site-review-ZP2xdXUIue9bp-E76laDicua5kJHC_wYlx0uyag3OtM",
+      "scope": "The conjecture concerns two columns at every positive height. The empirical recurrence with its initial counts and Barker’s closed form are equivalent formulations for A233123.",
+      "source_statement": "The dated G.f. line of A233123 FORMULA states Barker’s ordinary generating function for the arrays counted in NAME, starting at the height in OFFSET."
+    },
+    "dependencies": "The definitions use Mathlib’s finite function space, finite set cardinality and integer formal power series. The conversion uses invertibility of the two displayed factors.",
+    "domains": "The source uses positive integer heights, and Lean uses natural degree indices. Rows, columns, and labels are finite types, and coefficients lie in the integers.",
+    "nonvacuity": "The source begins with the positive counts one and eight. The legal row (0,1) witnesses a positive count at height one.",
+    "preparer": "site-publication-17b9f5f08a7806a67d92309f2392819bf7202b4c",
+    "reviewer": "site-review-ZP2xdXUIue9bp-E76laDicua5kJHC_wYlx0uyag3OtM",
+    "source_sha256": "6dcc975956a99da7f8475c41884e84df1ecc237330f77d5d369444b9836749b1",
+    "target_digest": "97e10f1e77b919e630318a81c4b044dc41764921aa56778038d607d67d528179"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Barker"
+    ],
+    "locator": "A233123, FORMULA, the G.f. line under “Conjectures from Colin Barker, Mar 19 2018”. NAME and OFFSET specify the arrays and the starting index.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin defined and tabulated A233123. Colin Barker conjectured its generating function on 19 March 2018. The TrureTuring project later gave a Lean proof of the full generating-function identity.",
+    "revision": "17b9f5f08a7806a67d92309f2392819bf7202b4c",
+    "sha256": "6dcc975956a99da7f8475c41884e84df1ecc237330f77d5d369444b9836749b1"
+  },
+  "source_digest": "6dcc975956a99da7f8475c41884e84df1ecc237330f77d5d369444b9836749b1",
+  "sources": {
+    "README.md": {
+      "sha256": "6dcc975956a99da7f8475c41884e84df1ecc237330f77d5d369444b9836749b1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\nprivate def hardinA233123Earlier {n : ℕ} (a : Fin n → Fin 2 → Fin 6)\n    (i : Fin n) (j : Fin 2) (d : Fin 6) : Prop :=\n  ∃ (r : Fin n) (k : Fin 2), (r < i ∨ r = i ∧ k < j) ∧ a r k = d\n\n/-- The flags indicate whether 1 and 2 have already occurred before this array. -/\nprivate def hardinA233123Normal {n : ℕ} (seen : Bool × Bool)\n    (a : Fin n → Fin 2 → Fin 6) : Prop :=\n  ∀ i j, ((a i j = 2 ∨ a i j = 3 ∨ a i j = 4) →\n        seen.1 = true ∨ hardinA233123Earlier a i j 1) ∧\n    (a i j = 3 → seen.2 = true ∨ hardinA233123Earlier a i j 2)\n\nprivate def hardinA233123Bond (x y : Fin 6) : Prop :=\n  x ≠ y ∧ x.val + y.val ≠ 5\n\nprivate def hardinA233123Legal {n : ℕ} (a : Fin n × Fin 2 → Fin 6) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ a (i, 0) = 0) ∧\n    (∀ i : Fin n, hardinA233123Bond (a (i, 0)) (a (i, 1))) ∧\n    (∀ (i : Fin n) (h : i.val + 1 < n) (j : Fin 2),\n      hardinA233123Bond (a (i, j)) (a (⟨i.val + 1, h⟩, j))) ∧\n    hardinA233123Normal (false, false) (fun i j => a (i, j))\n\n/-- The count is zero at height zero because a top left cell is required. -/\nnoncomputable def hardinA233123Count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun a : Fin n × Fin 2 → Fin 6 => hardinA233123Legal a)).card\n\n/-- Barker's conjecture with the two invertible factors multiplied through. -/\ndef wishpool_target_prop : Prop :=\n  (1 - 4 * X) * (1 - 12 * X) *\n      (PowerSeries.mk fun n => (hardinA233123Count n : ℤ)) =\n    X * (1 - 8 * X)\n",
+    "state": "preparing",
+    "target_digest": "97e10f1e77b919e630318a81c4b044dc41764921aa56778038d607d67d528179"
+  },
+  "target_id": "proposition"
+}
